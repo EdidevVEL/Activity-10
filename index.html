@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Tic-Tac-Toe </title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Activity 10: Tic-Tac-Toe</h1>
+
+  <p>
+    Open browser's <strong>console</strong> to see localStorage activity and debug messages.
+  </p>
+
+  <div class="game-container">
+    <!-- Game Board -->
+    <div id="game-board" class="game-board">
+      <!-- 3x3 grid cells -->
+      <button class="cell" data-index="0"></button>
+      <button class="cell" data-index="1"></button>
+      <button class="cell" data-index="2"></button>
+      <button class="cell" data-index="3"></button>
+      <button class="cell" data-index="4"></button>
+      <button class="cell" data-index="5"></button>
+      <button class="cell" data-index="6"></button>
+      <button class="cell" data-index="7"></button>
+      <button class="cell" data-index="8"></button>
+    </div>
+
+    <!-- Game Status Display -->
+    <div class="game-status">
+      <p id="status-text">Current Player: X</p>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="game-controls">
+      <button id="new-game-btn">New Game</button>
+      <button id="reset-stats-btn">Reset Stats</button>
+    </div>
+
+    <!-- Game Statistics Display -->
+    <div class="game-stats">
+      <h2>Game Statistics</h2>
+      <p id="stats-x-wins">X Wins: 0</p>
+      <p id="stats-o-wins">O Wins: 0</p>
+      <p id="stats-draws">Draws: 0</p>
+      <p id="stats-total-games">Total Games: 0</p>
+    </div>
+  </div>
+
+ 
+  <div id="output"></div>
+
+ 
+  <script src="scripts.js"></script>
+</body>
+</html>

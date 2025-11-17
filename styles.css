@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  
+  background: linear-gradient(135deg, #0a0a0f, #111827, #0f1a25);
+  color: #d9e2ec;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* Layout */
+h1 {
+  text-align: center;
+  margin-bottom: 0.25rem;
+  color: #e5f4ff;
+}
+
+p {
+  margin-bottom: 0.5rem;
+  color: #c7d2da;
+}
+
+.game-container {
+  background: rgba(17, 24, 39, 0.85); 
+  padding: 20px 24px;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  max-width: 480px;
+  width: 100%;
+  margin-top: 10px;
+  backdrop-filter: blur(6px);
+}
+
+/*  Game Board 3x3 Grid */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows: repeat(3, 110px);
+  gap: 6px;
+  justify-content: center;
+  margin: 16px auto 20px;
+}
+
+/*  Cells + Hover Effects  */
+.cell {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #2c3a4a; 
+  border-radius: 10px;
+  background: rgba(20, 28, 40, 0.9); 
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #dce7f1; 
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.cell:hover {
+  background: rgba(32, 55, 78, 0.95); 
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4); 
+  transform: translateY(-1px);
+}
+
+/*  style for a already played cell */
+.cell:disabled {
+  cursor: default;
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+/*Player Symbols (X and O)  */
+
+.cell.player-x {
+  color: #38bdf8; /* cyan for X */
+}
+
+.cell.player-o {
+  color: #6ee7b7; /* soft teal for O */
+}
+
+/* Game Status Messages */
+.game-status {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#status-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 20, 30, 0.85);
+  border: 1px solid #2f3f52;
+}
+
+.status-info {
+  color: #dce7f1;
+  border-color: #2f3f52;
+}
+
+.status-win {
+  color: #6ee7b7; 
+  border-color: #6ee7b7;
+}
+
+.status-draw {
+  color: #fbbf24; 
+  border-color: #fbbf24;
+}
+
+/* Control Buttons  */
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.game-controls button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #334155; 
+  color: white;
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.5);
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.game-controls button:hover {
+  background: #475569; 
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(51, 65, 85, 0.6);
+}
+
+.game-controls button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.4);
+}
+
+/* style for reset button */
+#reset-stats-btn {
+  background: #b91c1c; 
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.4);
+}
+
+#reset-stats-btn:hover {
+  background: #dc2626; 
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.7);
+}
+
+/* Statistics Cards */
+.game-stats {
+  margin-top: 12px;
+}
+
+.game-stats h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #e5f4ff;
+}
+
+.game-stats p {
+  background: rgba(17, 24, 39, 0.85);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border: 1px solid #2c3a4a; 
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/*  Output */
+#output {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px dashed #3b4b5c;
+  min-height: 40px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* Resp Design  */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+    align-items: stretch;
+  }
+
+  .game-container {
+    padding: 16px 14px;
+    margin-top: 0;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 4px;
+  }
+
+  .cell {
+    font-size: 2.2rem;
+  }
+
+  .game-controls {
+    flex-direction: column;
+  }
+
+  .game-controls button {
+    width: 100%;
+  }
+
+  .game-stats p {
+    font-size: 0.9rem;
+  }
+}
